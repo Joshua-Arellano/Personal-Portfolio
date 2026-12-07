@@ -40,7 +40,7 @@
     <title>josh-a.dev — Joshua Arellano, developer</title>
     <meta
       name="description"
-      content="Joshua Arellano — aspiring developer building type-safe APIs, CLIs and web apps. Ranken Technical College '26. Homelab, open source and terminal maximalist."
+      content="Joshua Arellano — Application & Web Development student building type-safe APIs, CLIs and web apps. Ranken Technical College '27. Homelab, open source and terminal maximalist."
     />
     <meta name="author" content="Joshua Arellano" />
 
@@ -54,7 +54,7 @@
     />
     <meta
       property="og:description"
-      content="Aspiring developer building type-safe APIs, CLIs and web apps. Homelab, open source and terminal maximalist."
+      content="Application & Web Development student building type-safe APIs, CLIs and web apps. Ranken Technical College '27. Homelab, open source and terminal maximalist."
     />
     <meta property="og:url" content="https://josh-a.dev/" />
     <meta property="og:locale" content="en_US" />
@@ -65,7 +65,7 @@
     />
     <meta
       name="twitter:description"
-      content="Type-safe APIs, CLIs and web apps. Ranken Technical College '26."
+      content="Type-safe APIs, CLIs and web apps. Ranken Technical College '27."
     />
 
     <!-- Inline SVG favicon: one less file to ship, themed by hand. -->
@@ -248,7 +248,7 @@
           </p>
           <h1 id="home-title">Joshua<br /><em>Arellano</em></h1>
           <p class="role">
-            Aspiring developer building
+            Developer building
             <span class="accent">type-safe</span> software and tooling.
             <span class="dim"> </span>
           </p>
@@ -306,25 +306,25 @@
           <div class="about-grid">
             <div class="bio js-reveal">
               <p>
-                I'm an aspiring developer who works hard
-                <strong>almost 24/7</strong>. I love learning about everything
-                and how it works down to the 1's and 0's, and I constantly look
-                for different, more efficient ways to get things done.
+                I build type-safe APIs and small tools, and I care about how
+                things work underneath — the schema at the edge, the index
+                behind a query, the bytes on disk. When something is slow,
+                duplicated or unclear, I keep pulling until I find the simpler
+                version.
               </p>
               <p>
-                I'm very interested in <strong>type-safe languages</strong> such
-                as Rust, Go and TypeScript, and I plan to master them soon. My
-                interest in AI keeps growing as I find better workflows —
-                planning prompts, running multiple agents with specialized
-                skills, and using forks to snapshot context.
+                I work mostly in <strong>TypeScript</strong>; Go and Rust are
+                where I'm headed next. I also use AI as part of the workflow —
+                planning prompts, running agents with focused skills, and
+                forking context when an approach needs a reset.
               </p>
               <p>
-                I'm currently at <strong>Ranken Technical College</strong>,
-                building an API issue tracker with TypeScript. I graduate this
-                year and want to grow with a company to ship a product that is
-                manageable, safe and genuinely beneficial. I'm also into
-                <strong>CLI and TUI tools</strong> to get the most out of a
-                terminal.
+                I'm at <strong>Ranken Technical College</strong>, finishing an
+                Application &amp; Web Development degree in 2027, and building
+                an API issue tracker in TypeScript. I want to join a team where
+                I can grow, ship, and own something that stays manageable and
+                safe. I'm also into <strong>CLI and TUI tools</strong> — getting
+                the most out of a terminal.
               </p>
               <p>
                 I love <strong>open source</strong> and will choose it any day
@@ -480,10 +480,10 @@
                 <div>
                   <h3>API Issue Tracker</h3>
                   <p>
-                    A TypeScript/MERN API for tracking problems inside a
-                    codebase, so teams stop shipping regressions they can't see.
-                    Create, assign, triage and close issues with the data that
-                    actually matters.
+                    Exploitibur is a TypeScript/MERN app for tracking problems
+                    inside a codebase, so teams stop shipping regressions they
+                    can't see. Sign in, create, assign, triage and close issues
+                    with the data that actually matters.
                   </p>
                 </div>
                 <ul class="statusrow">
@@ -491,6 +491,7 @@
                   <li class="tag">TypeScript</li>
                   <li class="tag">Express</li>
                   <li class="tag">MongoDB</li>
+                  <li class="tag">Better Auth</li>
                   <li class="tag">In progress</li>
                 </ul>
               </div>
@@ -501,48 +502,78 @@
                   <h4>The problem</h4>
                   <p>
                     People build big projects, ship quickly, and something
-                    breaks. This tracker manages those issues with CRUD
-                    operations and structured fields — status (open/closed),
-                    priority (low/medium/high), steps to reproduce, assignees,
-                    creation dates and time spent.
+                    breaks. This tracker keeps the context: status
+                    (open/in-progress/closed), priority, steps to reproduce,
+                    assignee, comments, test cases and logged hours — with a
+                    board, search and dashboard over the top.
                   </p>
                 </article>
                 <article class="case-card">
                   <span class="n">02 / my role</span>
                   <h4>My role</h4>
                   <p>
-                    Creator and maintainer of the API. I complete issues on the
-                    tracker, assign them to people, and log my hours against
-                    them.
+                    Creator and maintainer of the API and its React client. I
+                    complete issues on the tracker, assign them to people, and
+                    log my hours against them.
                   </p>
                 </article>
                 <article class="case-card">
                   <span class="n">03 / what i built</span>
                   <h4>What I've built</h4>
                   <p>
-                    A MERN-stack application exposing a REST API, with an
-                    interface people can communicate through.
+                    Seventeen issue endpoints and a React client — board,
+                    search, dashboard and a Groq-written weekly digest — behind
+                    email/password sessions from Better Auth. Five roles decide
+                    who can create, classify, assign, close or delete, and every
+                    write is parsed with Zod before a controller sees it.
                   </p>
                 </article>
                 <article class="case-card">
                   <span class="n">04 / next</span>
                   <h4>What I'd improve</h4>
                   <p>
-                    Code formatting and the structure of the endpoint routes,
-                    controllers and data layer. Still in progress — always
-                    iterating toward cleaner, safer boundaries.
+                    Field naming still drifts, the API and stored document types
+                    are near-copies, and every controller that takes an id
+                    repeats the same parse preamble. Still iterating toward
+                    cleaner, safer boundaries.
                   </p>
                 </article>
               </div>
 
+              <div class="case-demo">
+                <p>
+                  <b>Demo login</b> — <code>admin@root.com</code> /
+                  <code>sudo12345</code>, a technical manager. Open the live
+                  site, then run this in the browser console:
+                </p>
+                <pre><code>const res = await fetch('/api/auth/sign-in/email', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'admin@root.com', password: 'sudo12345' }),
+})
+console.log(res.status)</code></pre>
+                <p class="hint">
+                  <code>200</code> means the session cookie is set; the API
+                  answers <code>401</code> without it.
+                </p>
+              </div>
+
               <div class="foot">
                 <span>Live</span>
-                <a
-                  href="https://issue-tracker.josh-a.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >View site &rarr;</a
-                >
+                <span class="links">
+                  <a
+                    href="https://issue-tracker.josh-a.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >View site &rarr;</a
+                  >
+                  <a
+                    href="https://github.com/Joshua-Arellano/issue-tracker"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Repo &rarr;</a
+                  >
+                </span>
               </div>
             </article>
 
@@ -714,25 +745,164 @@
                 <div>
                   <h3>Joshua Arellano</h3>
                   <p class="cline">
-                    Developer · Application &amp; Web Development
+                    Application &amp; Web Development Student · Backend /
+                    TypeScript
                   </p>
                 </div>
                 <p class="cline">
                   contact@josh-a.dev<br />
-                  josh-a.dev · github.com/Joshua-Arellano
+                  josh-a.dev · github.com/Joshua-Arellano ·
+                  linkedin.com/in/josh-a--dev
                 </p>
               </header>
 
               <section class="rblock">
                 <h4>Summary</h4>
                 <p>
-                  Aspiring developer who works hard almost 24/7 and loves
-                  learning how everything works down to the 1's and 0's. Focused
-                  on type-safe languages, terminal tooling and open-source
-                  software. Currently building a TypeScript API issue tracker
-                  and finishing an Application &amp; Web Development degree at
-                  Ranken Technical College.
+                  Application &amp; Web Development student (expected 2027)
+                  building type-safe APIs and developer tooling. Designed and
+                  deployed a TypeScript/Express API with 17 REST endpoints,
+                  Zod-validated input and MongoDB, and built this site from
+                  scratch with no framework. Seeking a 2027 backend or
+                  full-stack internship.
                 </p>
+              </section>
+
+              <section class="rblock">
+                <h4>Skills</h4>
+                <p><b>Languages:</b> TypeScript, JavaScript, C#, SQL, Lua, HTML/CSS</p>
+                <p><b>Frameworks:</b> React, Express, Node.js, .NET / ASP.NET</p>
+                <p><b>Data:</b> MongoDB, MySQL</p>
+                <p><b>Tools:</b> Git, Linux (Arch), Zod, REST, Vite</p>
+              </section>
+
+              <section class="rblock">
+                <h4>Projects</h4>
+                <div class="entry">
+                  <div class="ehead">
+                    <b>API Issue Tracker</b
+                    ><span>TypeScript · Express · MongoDB · Zod · Better Auth</span>
+                  </div>
+                  <ul>
+                    <li>
+                      17 REST endpoints under /issues covering create, triage,
+                      assignment, comments, test cases and time logging.
+                    </li>
+                    <li>
+                      Validates every body, query and parameter with Zod at the
+                      edge, so a malformed id or an invalid status returns a 400
+                      naming the field instead of reaching a controller.
+                    </li>
+                    <li>
+                      Models one issue as one document — embedded comments, test
+                      cases and time logs — so reads stay a single lookup;
+                      listing supports search and pagination with a page size
+                      capped at 50.
+                    </li>
+                    <li>
+                      Splits the app from the server so the integration suite
+                      runs without a live database.
+                    </li>
+                  </ul>
+                  <p>
+                    Deployed on Cloud Run:
+                    <a href="https://issue-tracker.josh-a.dev"
+                      >issue-tracker.josh-a.dev</a
+                    >
+                  </p>
+                </div>
+
+                <div class="entry">
+                  <div class="ehead">
+                    <b>josh-a.dev</b><span>HTML · CSS · JavaScript</span>
+                  </div>
+                  <ul>
+                    <li>
+                      One-page portfolio and blog written by hand: no framework,
+                      no bundler, no build step, no JavaScript dependencies.
+                    </li>
+                    <li>
+                      22 themes, keyboard navigation and a terminal overlay,
+                      with a JS-off fallback that leaves every section readable.
+                    </li>
+                  </ul>
+                  <p>
+                    <a href="https://josh-a.dev">josh-a.dev</a>
+                  </p>
+                </div>
+
+                <div class="entry">
+                  <div class="ehead">
+                    <b>Weather App</b><span>React · OpenWeatherMap</span>
+                  </div>
+                  <ul>
+                    <li>
+                      React app that fetches live weather for any city and
+                      renders it responsively.
+                    </li>
+                  </ul>
+                  <p>
+                    <a href="https://joshua-arellano.github.io/weather-app/"
+                      >joshua-arellano.github.io/weather-app</a
+                    >
+                  </p>
+                </div>
+
+                <div class="entry">
+                  <div class="ehead">
+                    <b>Video Game Storage</b
+                    ><span>HTML5 · CSS3 · Vanilla JS</span>
+                  </div>
+                  <ul>
+                    <li>
+                      Browser app to catalog and manage a video game collection.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="entry">
+                  <div class="ehead">
+                    <b>Emulator Frontend</b><span>C# · MySQL</span>
+                  </div>
+                  <ul>
+                    <li>
+                      Desktop CRUD app over MySQL to manage an NES library, view
+                      manuals and launch games.
+                    </li>
+                  </ul>
+                </div>
+              </section>
+
+              <section class="rblock">
+                <h4>Experience</h4>
+                <div class="entry">
+                  <div class="ehead">
+                    <b>Kitchen Staff · Lead Baker, Kaldi's Coffee</b
+                    ><span>2024 – present</span>
+                  </div>
+                  <ul>
+                    <li>
+                      Promoted to lead baker; ran bakery production through peak
+                      shifts and kept service on schedule.
+                    </li>
+                    <li>
+                      Trained new staff on recipes and standards, and managed
+                      inventory with FIFO rotation to limit stockouts and waste.
+                    </li>
+                  </ul>
+                </div>
+                <div class="entry">
+                  <div class="ehead">
+                    <b>Ice Cream Manufacturer, Clementine's Creamery</b
+                    ><span>2020 – 2021</span>
+                  </div>
+                  <ul>
+                    <li>
+                      Produced ice cream from scratch and prepped ingredients for
+                      every retail location across two summer seasons.
+                    </li>
+                  </ul>
+                </div>
               </section>
 
               <section class="rblock">
@@ -744,12 +914,8 @@
                   <p>Application &amp; Web Development (AWD)</p>
                   <ul>
                     <li>
-                      Coursework in HTML &amp; CSS, JavaScript, C# and
-                      React/Node.js.
-                    </li>
-                    <li>
-                      Capstone work: full-stack web apps and database-driven
-                      desktop tools.
+                      Capstone: full-stack web apps and database-driven desktop
+                      tools.
                     </li>
                   </ul>
                 </div>
@@ -757,135 +923,8 @@
                   <div class="ehead">
                     <b>Pacific High School</b><span>2019 – 2025</span>
                   </div>
-                  <p>High School Diploma</p>
+                  <p>Diploma</p>
                 </div>
-              </section>
-
-              <section class="rblock">
-                <h4>Experience</h4>
-                <div class="entry">
-                  <div class="ehead">
-                    <b>Kitchen Staff · Lead Baker — Kaldi's Coffee</b
-                    ><span>2024 – present</span>
-                  </div>
-                  <ul>
-                    <li>
-                      Prepared bakery according to recipes, quality and
-                      presentation standards.
-                    </li>
-                    <li>
-                      Maintained cleanliness and sanitation of work areas and
-                      equipment to ensure compliance with food safety
-                      regulations.
-                    </li>
-                    <li>
-                      Collaborated with team members to ensure smooth operation
-                      during peak hours.
-                    </li>
-                    <li>
-                      Managed inventory levels by FIFO, and handled low stock
-                      and waste.
-                    </li>
-                  </ul>
-                </div>
-                <div class="entry">
-                  <div class="ehead">
-                    <b>Ice Cream Manufacturer — Clementine's Creamery</b
-                    ><span>2020 – 2021</span>
-                  </div>
-                  <p>Summer job, two seasons</p>
-                  <ul>
-                    <li>
-                      Prepared ice cream from scratch and prepped ingredients
-                      for all Clementine's Creamery locations.
-                    </li>
-                    <li>
-                      Operated ice cream machines to produce high-quality
-                      products while adhering to safety guidelines.
-                    </li>
-                  </ul>
-                </div>
-              </section>
-
-              <section class="rblock">
-                <h4>Projects</h4>
-                <div class="entry">
-                  <div class="ehead">
-                    <b>API Issue Tracker</b
-                    ><span>TypeScript · Express · MongoDB</span>
-                  </div>
-                  <p>
-                    MERN-stack API for tracking issues in a codebase: CRUD,
-                    status, priority, reproduction steps, assignees and time
-                    logging.
-                  </p>
-                </div>
-                <div class="entry">
-                  <div class="ehead">
-                    <b>Weather App</b><span>React.js · OpenWeatherMap</span>
-                  </div>
-                  <p>
-                    Responsive app that fetches real-time weather for any city.
-                  </p>
-                </div>
-                <div class="entry">
-                  <div class="ehead">
-                    <b>Video Game Storage</b
-                    ><span>HTML5 · CSS3 · Vanilla JS</span>
-                  </div>
-                  <p>
-                    Catalog and manage a video game collection in the browser.
-                  </p>
-                </div>
-                <div class="entry">
-                  <div class="ehead">
-                    <b>Emulator Frontend</b><span>C# · MySQL</span>
-                  </div>
-                  <p>
-                    CRUD desktop app to manage NES collections and launch games.
-                  </p>
-                </div>
-              </section>
-
-              <section class="rblock">
-                <h4>Skills &amp; Interests</h4>
-                <p class="label">Technical</p>
-                <ul class="chiprow">
-                  <li class="tag">HTML/CSS</li>
-                  <li class="tag">JS/TS</li>
-                  <li class="tag">Node.js</li>
-                  <li class="tag">React/Vite</li>
-                  <li class="tag">C#</li>
-                  <li class="tag">.NET / ASP.NET</li>
-                  <li class="tag">Express</li>
-                  <li class="tag">Lua</li>
-                  <li class="tag">Object-oriented design</li>
-                  <li class="tag">MongoDB</li>
-                  <li class="tag">MySQL</li>
-                  <li class="tag">Arch</li>
-                  <li class="tag">NeoVim</li>
-                  <li class="tag">Git</li>
-                  <li class="tag">Ollama</li>
-                  <li class="tag">OpenCode</li>
-                </ul>
-                <p class="label">Professional</p>
-                <ul class="chiprow">
-                  <li class="tag">Effective communication</li>
-                  <li class="tag">Team player</li>
-                  <li class="tag">Strong problem solver</li>
-                  <li class="tag">Time management</li>
-                </ul>
-                <p>
-                  Interests: soldering · homelab · drawing · CLI &amp; TUI tools
-                  · open source.
-                </p>
-              </section>
-
-              <section class="rblock">
-                <h4>Languages</h4>
-                <ul class="chiprow">
-                  <li class="tag">English (native)</li>
-                </ul>
               </section>
             </article>
 

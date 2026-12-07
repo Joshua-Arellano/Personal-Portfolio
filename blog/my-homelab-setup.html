@@ -221,7 +221,8 @@
             </p>
             <pre><code>laptop  &rarr; tailnet  &rarr; 100.x address &rarr; service
 laptop  &rarr; LAN      &rarr; 192.168.x.x   &rarr; service
-internet &rarr; tunnel  &rarr; portfolio          (only josh-a.dev)</code></pre>
+internet &rarr; tunnel  &rarr; portfolio          (only josh-a.dev)
+internet &rarr; Cloudflare &rarr; issue tracker   (Cloud Run, not saturn)</code></pre>
             <p>
               The storage layout matters here too. <code>/mnt/media</code> is a
               shared group called <code>media</code> with the setgid bit set, so
@@ -233,7 +234,7 @@ internet &rarr; tunnel  &rarr; portfolio          (only josh-a.dev)</code></pre>
             <h2 id="hosting-this-site">Hosting this site</h2>
             <p>
               This portfolio is served from <code>saturn</code> too. It is the
-              one service I deliberately expose publicly, and it is the smallest
+              one service I expose from this machine, and it is the smallest
               stack on the machine: an unprivileged nginx container serving a
               read-only bind mount of the site folder, and a
               <code>cloudflared</code> container that opens an outbound tunnel
@@ -250,20 +251,32 @@ internet &rarr; tunnel  &rarr; portfolio          (only josh-a.dev)</code></pre>
               attacker a web root they cannot even write to.
             </p>
             <p>
-              Deploys are a fast-forward and nothing else. A CI key on the
-              server is restricted with <code>command=</code> to run a single
-              <code>deploy.sh</code>, so a leaked key cannot get a shell or read
-              anything else — it can only run:
+              Deploys are a fast-forward and nothing else. A timer on the
+              server pulls its checkout forward every five minutes, so a push
+              to <code>main</code> is live shortly after it lands. Running
+              <code>deploy.sh</code> on the server does the same thing on
+              demand, and it only ever runs:
             </p>
             <pre><code>git fetch origin main
 git merge --ff-only origin/main</code></pre>
             <p>
               The script refuses to run if local history has diverged from
-              <code>origin/main</code>, and only ever advances forward. Since
-              nginx bind-mounts the working tree read-only, a push to
-              <code>main</code> goes live immediately with no container restart
-              and no build step. It is the most boring deploy I could design,
-              which is exactly the point.
+              <code>origin/main</code>, and only ever advances forward. The
+              pull has to come from the server: the tunnel only carries HTTP,
+              so a CI runner on the internet has no way to open an SSH
+              connection to it. Since nginx bind-mounts the working tree
+              read-only, the files that go live are exactly the files git
+              checked out — no container restart and no build step. It is the
+              most boring deploy I could design, which is exactly the point.
+            </p>
+            <p>
+              The issue tracker is the other public thing I run, and it does
+              not touch <code>saturn</code>: it is a Cloud Run service behind
+              the same Cloudflare account at
+              <code>issue-tracker.josh-a.dev</code>. Keeping the two separate
+              means a bad tracker deploy cannot take the portfolio down with
+              it, and the home server stays out of the request path for
+              anything that needs a database.
             </p>
 
             <h2 id="what-i-keep-breaking">What I keep breaking</h2>

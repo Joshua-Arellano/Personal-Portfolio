@@ -1175,6 +1175,11 @@ main {
 .foot a:hover {
   text-decoration: underline;
 }
+.foot .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
 
 /* featured case study spans the whole grid */
 .case {
@@ -1228,6 +1233,44 @@ main {
 .case-card p {
   color: var(--text-2);
   font-size: 0.85rem;
+}
+/* Demo credentials and the request that signs in, kept inside the featured
+   case study so a visitor can try the live API without reading the post. */
+.case-demo {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: clamp(0.8rem, 1.6vw, 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.case-demo p {
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+.case-demo .hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.case-demo code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.05rem 0.3rem;
+}
+.case-demo pre {
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+.case-demo pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
 }
 
 /* github contribution block */
@@ -2334,11 +2377,18 @@ footer.site {
   .resume-grid {
     grid-template-columns: 1fr;
   }
+  /* Entrance animation is JS-gated: anything that never scrolled into view is
+     still at opacity 0 when the page is printed, so force it visible. */
+  .js-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   /* Dark palettes leave `--text-2` pale, which is nearly invisible on white
      paper, so force the résumé's body copy black too. */
   .rblock h4,
   .rblock > p,
   .entry p,
+  .entry li,
   .cline,
   .entry li::before {
     color: #000;

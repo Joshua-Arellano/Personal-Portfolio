@@ -11,21 +11,32 @@
 .\" (gropdf defaults to A4). Everything is text, so the PDF is selectable and
 .\" parses cleanly in applicant-tracking systems.
 .\"
-.\" Keep this in step with the résumé panel in index.html: that panel is what
-.\" visitors read, this file is the artifact that goes out with applications,
-.\" and both are meant to say the same thing, section for section.
-.\"
-.\" Macros below each reset the indent — ms's .IP leaves it set, which would
-.\" otherwise push later paragraphs and the section rules past the margin.
+.\" The .pdfhref lines make the URLs clickable in the PDF. They are still
+.\" printed as plain text, so a paper copy and a text-only ATS parse lose
+.\" nothing when the link annotation is dropped.
 .\" ===========================================================================
 
 .pl 11i
-.nr HM 0.4i
-.nr FM 0.4i
+.nr HM 0.35i
+.nr FM 0.35i
 .po 0.7i
 .ll 7.1i
 .ps 9
-.vs 11p
+.vs 10.5p
+
+.\" Document properties, so the PDF shows up correctly in a file list and in
+.\" an ATS that reads metadata.
+.pdfinfo /Title (Joshua Arellano - Resume)
+.pdfinfo /Author (Joshua Arellano)
+.pdfinfo /Subject (Application and Web Development student - backend internship)
+.pdfinfo /Keywords (TypeScript, Express, MongoDB, Zod, React, Node.js, C#, SQL, REST)
+
+.\" Keep link text black; the underline-free annotation still makes it
+.\" clickable, and a resume should not look like a web page.
+.ds PDFHREF.COLOR 0.00 0.00 0.00
+.ds PDFHREF.COLOUR 0.00 0.00 0.00
+.ds PDFHREF.TEXT.COLOUR black
+.defcolor pdf:href.colour rgb 0.00 0.00 0.00
 
 .\" section heading: bold, with a rule the full measure wide
 .\" RS: back to the full measure. ms's .IP narrows the line length and
@@ -37,20 +48,20 @@
 
 .de SHD
 .RS
-.sp 0.42v
+.sp 0.28v
 .ft B
 \\$1
 .ft R
 .br
-.sp 0.06v
+.sp 0.04v
 \\l'7.1i'
-.sp 0.13v
+.sp 0.07v
 ..
 
-.\" entry line: role on the left, dates hard right
+.\" entry line: what it is on the left, dates or stack hard right
 .de ENT
 .RS
-.sp 0.25v
+.sp 0.14v
 .tl @\\fB\\$1\\fR@ @\\$2@
 ..
 
@@ -71,78 +82,106 @@ Joshua Arellano
 .ft R
 .ps 9
 .vs 10.5p
-.sp 0.18v
-Developer \(em Application & Web Development
-.sp 0.18v
-contact@josh-a.dev \(em josh-a.dev \(em github.com/Joshua-Arellano \(em Missouri, USA
+.sp 0.14v
+Application & Web Development Student \(em Backend / TypeScript
+.sp 0.14v
+.pdfhref W -D mailto:contact@josh-a.dev -- contact@josh-a.dev \c
+\(em \c
+.pdfhref W -D https://josh-a.dev -- josh-a.dev \c
+\(em \c
+.pdfhref W -D https://github.com/Joshua-Arellano -- github.com/Joshua-Arellano \c
+\(em \c
+.pdfhref W -D https://www.linkedin.com/in/josh-a--dev/ -- linkedin.com/in/josh-a--dev
 .ps 9
 .vs 10.5p
 
 .SHD SUMMARY
-Aspiring developer who works hard almost 24/7 and loves learning how everything works
-down to the 1's and 0's. Focused on type-safe languages, terminal tooling and
-open-source software. Currently building a TypeScript API issue tracker and finishing
-an Application & Web Development degree at Ranken Technical College.
+.nh
+Application & Web Development student (expected 2027) building type-safe APIs and
+developer tooling. Designed and deployed an API in TypeScript and Express with 17
+REST endpoints, Zod-validated input and MongoDB, and built this site from scratch
+with no framework.
+Seeking a 2027 backend or full-stack internship.
+.hy
+
+.SHD SKILLS
+.RS
+\fBLanguages:\fR TypeScript, JavaScript, C#, SQL, Lua, HTML/CSS
+.sp 0.07v
+\fBFrameworks:\fR React, Express, Node.js, .NET / ASP.NET
+.sp 0.07v
+\fBData:\fR MongoDB, MySQL
+.sp 0.07v
+\fBTools:\fR Git, Linux (Arch), Zod, REST, Vite
+
+.SHD PROJECTS
+.ENT "API Issue Tracker" "TypeScript \(em Express \(em MongoDB \(em Zod \(em Better Auth"
+.BUL
+17 REST endpoints under /issues covering create, triage, assignment, comments,
+test cases and time logging.
+.BUL
+Validates every body, query and parameter with Zod at the edge, so a malformed id
+or an invalid status returns a 400 naming the field instead of reaching a controller.
+.BUL
+Models one issue as one document \(em embedded comments, test cases and time logs \(em
+so reads stay a single lookup; listing supports search and pagination with a page
+size capped at 50.
+.BUL
+Splits the app from the server so the integration suite runs without a live database.
+.RS
+.ps 8.6
+.vs 10p
+\fIDeployed on Cloud Run:\fR \c
+.pdfhref W -D https://issue-tracker.josh-a.dev -- issue-tracker.josh-a.dev
+.ps 9
+.vs 10.5p
+
+.ENT "josh-a.dev" "HTML \(em CSS \(em JavaScript"
+.BUL
+One-page portfolio and blog written by hand: no framework, no bundler, no build step,
+no JavaScript dependencies.
+.BUL
+22 themes, keyboard navigation and a terminal overlay, with a JS-off fallback that
+leaves every section readable.
+
+.ENT "Weather App" "React \(em OpenWeatherMap"
+.BUL
+React app that fetches live weather for any city and renders it responsively.
+.RS
+.ps 8.6
+.vs 10p
+\fILinks:\fR \c
+.pdfhref W -D https://joshua-arellano.github.io/weather-app/ -- joshua-arellano.github.io/weather-app
+.ps 9
+.vs 10.5p
+
+.ENT "Video Game Storage" "HTML5 \(em CSS3 \(em Vanilla JS"
+.BUL
+Browser app to catalog and manage a video game collection.
+
+.ENT "Emulator Frontend" "C# \(em MySQL"
+.BUL
+Desktop CRUD app over MySQL to manage an NES library, view manuals and launch games.
+
+.SHD EXPERIENCE
+.ENT "Kitchen Staff \(em Lead Baker, Kaldi's Coffee" "2024 \(en present"
+.BUL
+Promoted to lead baker; ran bakery production through peak shifts and kept service
+on schedule.
+.BUL
+Trained new staff on recipes and standards, and managed inventory with FIFO rotation
+to limit stockouts and waste.
+
+.ENT "Ice Cream Manufacturer, Clementine's Creamery" "2020 \(en 2021"
+.BUL
+Produced ice cream from scratch and prepped ingredients for every retail location
+across two summer seasons.
 
 .SHD EDUCATION
 .ENT "Ranken Technical College" "2025 \(en 2027"
 .RS
 Application & Web Development (AWD)
 .BUL
-Coursework in HTML & CSS, JavaScript, C# and React/Node.js.
-.BUL
-Capstone work: full-stack web apps and database-driven desktop tools.
-.ENT "Pacific High School" "2019 \(en 2025"
-.RS
-High School Diploma
+Capstone: full-stack web apps and database-driven desktop tools.
 
-.SHD EXPERIENCE
-.ENT "Kitchen Staff \(em Lead Baker, Kaldi's Coffee" "2024 \(en present"
-.BUL
-Prepared bakery according to recipes, quality and presentation standards.
-.BUL
-Maintained cleanliness and sanitation of work areas and equipment to ensure compliance
-with food safety regulations.
-.BUL
-Collaborated with team members to ensure smooth operation during peak hours.
-.BUL
-Managed inventory levels by FIFO, and handled low stock and waste.
-.ENT "Ice Cream Manufacturer \(em Clementine's Creamery" "2020 \(en 2021"
-.RS
-Summer job, two seasons
-.BUL
-Prepared ice cream from scratch and prepped ingredients for all Clementine's Creamery
-locations.
-.BUL
-Operated ice cream machines to produce high-quality products while adhering to safety
-guidelines.
-
-.SHD PROJECTS
-.ENT "API Issue Tracker" "TypeScript \(em Express \(em MongoDB"
-.RS
-MERN-stack API for tracking issues in a codebase: CRUD, status, priority, reproduction
-steps, assignees and time logging.
-.ENT "Weather App" "React.js \(em OpenWeatherMap"
-.RS
-Responsive app that fetches real-time weather for any city.
-.ENT "Video Game Storage" "HTML5 \(em CSS3 \(em Vanilla JS"
-.RS
-Catalog and manage a video game collection in the browser.
-.ENT "Emulator Frontend" "C# \(em MySQL"
-.RS
-CRUD desktop app to manage NES collections and launch games.
-
-.SHD SKILLS
-.RS
-\fBTechnical:\fR HTML/CSS, JS/TS, Node.js, React/Vite, C#, .NET / ASP.NET, Express,
-Lua, object-oriented design, MongoDB, MySQL, Arch, NeoVim, Git, Ollama, OpenCode.
-.sp 0.3v
-\fBProfessional:\fR effective communication, team player, strong problem solver,
-time management.
-
-.SHD "LANGUAGES & INTERESTS"
-.RS
-\fBLanguages:\fR English (native).
-.sp 0.3v
-.RS
-\fBInterests:\fR soldering, homelab, drawing, CLI & TUI tools, open source.
+.ENT "Pacific High School \(em Diploma" "2019 \(en 2025"

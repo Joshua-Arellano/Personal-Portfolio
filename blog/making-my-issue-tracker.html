@@ -140,6 +140,7 @@
               >Validation at the edge</a
             >
             <a href="#who-is-writing" class="lvl3">Who is writing</a>
+            <a href="#signing-in" class="lvl3">Signing in</a>
             <a href="#what-id-do-differently">What I'd do differently</a>
           </nav>
         </details>
@@ -163,14 +164,19 @@
               This started as coursework and turned into the project I actually
               reach for. It is a REST API for tracking the bugs inside a
               codebase — the ones that go quiet in a chat thread and never come
-              back. There is a
+              back. The running copy is
               <a
-                href="issue-tracker.josh-a.dev"
+                href="https://issue-tracker.josh-a.dev"
                 target="_blank"
                 rel="noopener noreferrer"
-                >running copy</a
-              >
-              deployed on Cloud Run.
+                >Exploitibur</a
+              >, deployed on Cloud Run, and the
+              <a
+                href="https://github.com/Joshua-Arellano/issue-tracker"
+                target="_blank"
+                rel="noopener noreferrer"
+                >source is on GitHub</a
+              >.
             </p>
 
             <h2 id="the-problem">The problem</h2>
@@ -202,7 +208,8 @@
   "createdOn": "…",
   "comments": [],
   "testCases": [],
-  "timeLog": []
+  "timeLog": [],
+  "fixed": { "fixedBy": { … }, "fixedOnVersion": "1.4.0", "fixedOnDate": "…" }
 }</code></pre>
             <p>
               Status
@@ -212,7 +219,8 @@
               <em>how soon</em>. Classification
               (<code>unclassified</code>/<code>approved</code>/<code>unapproved</code>/<code>duplicate</code>)
               answers <em>is this even real</em>. Comments, test cases and time
-              logs are embedded arrays — one document, one read, no joins.
+              logs are embedded arrays — one document, one read, no joins — and
+              <code>fixed</code> records who closed it out and on which version.
             </p>
 
             <h3 id="fields-worth-keeping">Fields worth keeping</h3>
@@ -252,9 +260,10 @@
 
             <h2 id="the-api-surface">The API surface</h2>
             <p>
-              Fifteen endpoints under <code>/issues</code>, plus a
-              <code>/health</code>. Listing them is the fastest way to see the
-              shape of the thing:
+              Seventeen endpoints under <code>/issues</code>, plus
+              <code>/digest</code>, <code>/users</code>, <code>/health</code>
+              and <code>/api/me</code>. Listing them is the fastest way to see
+              the shape of the thing:
             </p>
             <pre><code>GET    /issues                             list; ?q= searches titles and descriptions
 GET    /issues/:id                         one issue
@@ -271,9 +280,20 @@ DELETE /issues/:id/comments/:commentId     remove
 
 POST   /issues/:id/test-cases              add
 PATCH  /issues/:id/test-cases/:testCaseId  { passed }
+DELETE /issues/:id/test-cases/:testCaseId  remove
 
 POST   /issues/:id/time-log                { hoursWorked }
-GET    /issues/:id/time-log/summary        total hours for one issue</code></pre>
+GET    /issues/:id/time-log/summary        total hours for one issue
+PATCH  /issues/:id/fixed                   { fixedOnVersion }</code></pre>
+            <p>
+              The rest of the surface is small:
+              <code>GET /digest?days=N</code> asks a Groq-backed assistant for a
+              summary of recent issues — a headline, highlights and risks — and
+              caches it for an hour; <code>GET /users</code> lists the people an
+              issue can be assigned to; <code>PATCH /users/:id/role</code>
+              changes a role; and <code>GET /api/me</code> returns the signed-in
+              user.
+            </p>
             <p>
               Status, classification and assignment get their own verbs instead
               of riding on the general <code>PATCH</code>. It reads better — a
@@ -313,14 +333,63 @@ GET    /issues/:id/time-log/summary        total hours for one issue</code></pre
             <h3 id="who-is-writing">Who is writing</h3>
             <p>
               The routes that create something — an issue, a comment, a test
-              case, a time entry — carry an
-              <code>attachCurrentUser</code> middleware. Author and commenter
-              come from the request and never from the body, so an
-              <code>author</code> field in the JSON is ignored, which is the
+              case, a time entry — no longer guess. Better Auth owns the
+              session: email and password sign-in lives under
+              <code>/api/auth/*</code>, and <code>requireAuth</code> resolves
+              the cookie into <code>req.user</code> before any handler runs.
+              Every route under <code>/issues</code>, <code>/digest</code> and
+              <code>/users</code> sits behind it. Author and commenter come
+              from that session and never from the body, so an
+              <code>author</code> field in the JSON is ignored. That is the
               only reason the embedded
               <code>{ userId, fullName }</code> snapshots can be trusted at all.
-              Today that middleware is a stub handing back one hardcoded user.
-              It is the seam where real authentication goes.
+            </p>
+            <p>
+              Permissions come from one table in <code>permissions.ts</code>.
+              Five roles — developer, business analyst, quality analyst,
+              product manager and technical manager — each grant a set of
+              <code>issue</code>, <code>comment</code>, <code>testCase</code>
+              and <code>timeLog</code> actions.
+              <code>requirePermission</code> asks Better Auth whether the
+              session's role holds the action, and
+              <code>requireIssueRule</code> covers the ownership cases a table
+              cannot express: only the author may edit a title or description,
+              only the test case's author may mark it passed or failed, and only
+              the assignee may add a test case, log time or mark the issue fixed.
+            </p>
+
+            <h2 id="signing-in">Signing in</h2>
+            <p>
+              The demo account is a technical manager, so it can do everything
+              the table allows:
+            </p>
+            <pre><code>email     admin@root.com
+password  sudo12345</code></pre>
+            <p>
+              Open
+              <a
+                href="https://issue-tracker.josh-a.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                >issue-tracker.josh-a.dev</a
+              >
+              and run this in the browser console. The relative URL keeps the
+              request on the same origin, so the session cookie lands where the
+              app expects it:
+            </p>
+            <pre><code>const res = await fetch('/api/auth/sign-in/email', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'admin@root.com', password: 'sudo12345' }),
+})
+console.log(res.status)</code></pre>
+            <p>
+              A <code>200</code> sets the session cookie and the next request
+              to <code>/issues</code> is authenticated. Without it, every
+              guarded route answers <code>401</code> with
+              <code>{ "error": "Please sign in first" }</code>.
+              <code>/api/me</code> is the quickest way to confirm the session
+              and see the role.
             </p>
 
             <h2 id="what-id-do-differently">What I'd do differently</h2>
@@ -330,10 +399,11 @@ GET    /issues/:id/time-log/summary        total hours for one issue</code></pre
               returns the inserted document rather than the object
               <code>createIssue</code> assembled; ids are hex strings, not a
               cast that ended in <code>as unknown as number</code>; the
-              <code>isValid</code> guard left the data layer for
-              <code>parseId</code>, which rejects a malformed id at the edge
-              before any controller runs; and <code>timeLog</code> has the two
-              endpoints it was missing. What survives is below.
+              <code>isValid</code> check moved out of most data functions into
+              <code>parseId</code>, which rejects a malformed id at the top of
+              the controller, before it reaches the data layer; and
+              <code>timeLog</code> has the two endpoints it was missing. What
+              survives is below.
             </p>
             <ul>
               <li>
@@ -343,23 +413,24 @@ GET    /issues/:id/time-log/summary        total hours for one issue</code></pre
                 one convention and hold it across the schema.
               </li>
               <li>
-                <strong>One field is still a promise.</strong> The
-                <code>FixInfo</code> type sits commented out in
-                <code>types/issue.ts</code>, with <code>fixed</code> alongside
-                it. Either finish it or delete it; a commented-out type is not a
-                plan.
+                <strong>The API type and the stored type are near-copies.</strong>
+                <code>Issue</code> and <code>IssueDocument</code> repeat every
+                field, and <code>toIssue</code> hand-copies them one by one, so
+                adding a field means editing three places. Deriving the document
+                shape from the API shape would leave one.
               </li>
               <li>
                 <strong>The controllers still repeat themselves.</strong>
                 Extracting <code>parseId</code> and <code>parseCommentId</code>
-                removed the duplicated guard, but every handler that takes an id
-                still opens with the same preamble —
+                removed the duplicated guard, but ten handlers still open with
+                the same preamble —
                 <code
                   >const objectId = parseId(req, res); if (!objectId)
                   return;</code
                 >
-                — before it does anything else. A wrapper that parsed the id and
-                passed it down would delete those lines from all thirteen.
+                — before they do anything else. Some routes also validate the id
+                with <code>validateParams</code>, so the check lives in two
+                places. One wrapper would delete both.
               </li>
               <li>
                 <strong
