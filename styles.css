@@ -1113,12 +1113,18 @@ main {
   color: var(--muted);
 }
 
+/* Flex, not grid: three cards stretch to fill the row, and a card that wraps
+   alone grows to the full width instead of leaving an empty track. */
 .pgrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1px;
   background: var(--border);
   border: 1px solid var(--border);
+}
+.pgrid > * {
+  flex: 1 1 240px;
+  min-width: 0;
 }
 /* Project screenshot. Square framed like everything else. The markup carries
    width/height (1200×750, 8:5), so `height: auto` reserves the exact box and
@@ -1202,9 +1208,9 @@ main {
   gap: 0.4rem 1rem;
 }
 
-/* featured case study spans the whole grid */
+/* featured case study takes its own full-width row */
 .case {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   background: var(--surface);
   padding: clamp(0.9rem, 1.8vw, 1.4rem);
   display: flex;
@@ -2232,25 +2238,39 @@ html.overlay-open {
     margin-inline: auto;
   }
 }
-/* Phones and small tablets: the bar keeps one row. The nav scrolls sideways
-   instead of wrapping, so all seven section links stay reachable and the
-   sticky bar keeps its compact height. The scroll offset is re-measured in
-   JS; this is the no-JS fallback. */
+/* Phones and small tablets: brand and tools share the first row, the nav gets
+   the full width on a second row and scrolls sideways instead of wrapping.
+   The earlier one-row version left the nav about 120px wide between the theme
+   picker and the switch, so the links were clipped after "About" and the bar
+   still measured 53px. The scroll offset is re-measured in JS; this is the
+   no-JS fallback. */
 @media (max-width: 900px) {
   html {
-    scroll-padding-top: calc(var(--nav-h) + 12px);
+    scroll-padding-top: calc(var(--nav-h) + 34px);
   }
   .topbar-inner {
-    gap: 0.5rem;
+    height: auto;
+    min-height: var(--nav-h);
+    padding-block: 0.35rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+  }
+  .brand {
+    margin-inline-end: auto;
+  }
+  .tools {
+    margin-inline-start: auto;
   }
   .clock {
     display: none;
   }
   nav.mainnav {
-    flex: 1 1 auto;
+    order: 3;
+    flex: 1 1 100%;
     min-width: 0;
     margin-inline-start: 0;
     gap: 0;
+    flex-wrap: nowrap;
     overscroll-behavior-x: contain;
   }
   nav.mainnav a {
@@ -2267,7 +2287,7 @@ html.overlay-open {
   }
   nav.mainnav a {
     font-size: 0.75rem;
-    padding: 0.3rem 0.38rem;
+    padding: 0.3rem 0.3rem;
   }
   .tools .iconbtn {
     display: none;

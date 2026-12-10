@@ -23,8 +23,8 @@
     · thin gutters and compact type keep every screen full of content
 
   With JavaScript off the page is still complete: content is plain markup and
-  JS-only affordances hide behind `[data-js="off"]`. The S key (or the header
-  switch) turns the JS-powered extras off and back on, live.
+  JS-only affordances hide behind `[data-js="off"]`. The header switch turns
+  the JS-powered extras off and back on, live.
   ============================================================================
 -->
 <html lang="en" dir="ltr" data-theme="tokyo-night" data-js="on" class="no-js">
@@ -193,7 +193,7 @@
             type="button"
             role="switch"
             aria-checked="true"
-            title="Toggle JavaScript-powered features (S)"
+            title="Toggle JavaScript-powered features"
           >
             <span>JS</span>
             <span class="track"><span class="knob"></span></span>
@@ -510,7 +510,6 @@
                 alt="Exploitibur issue board with Open, In progress and Closed columns of reported issues"
                 width="1200"
                 height="750"
-                loading="lazy"
                 decoding="async"
               />
 
@@ -606,7 +605,6 @@ console.log(res.status)</code></pre>
                 alt="Weather app with a search field for a location over a forest photo"
                 width="1200"
                 height="750"
-                loading="lazy"
                 decoding="async"
               />
               <h3>A clean, responsive weather app built with React.</h3>
@@ -615,7 +613,7 @@ console.log(res.status)</code></pre>
                 OpenWeatherMap.
               </p>
               <div class="meta">
-                <span class="tag">2026</span
+                <span class="tag">2025</span
                 ><span class="tag">React.js</span
                 ><span class="tag">OpenWeatherMap API</span>
               </div>
@@ -641,7 +639,6 @@ console.log(res.status)</code></pre>
                 alt="Video game library with a search sidebar, an add-game form and a row of N64 game covers"
                 width="1200"
                 height="750"
-                loading="lazy"
                 decoding="async"
               />
               <h3>Video Game Storage</h3>
@@ -650,7 +647,7 @@ console.log(res.status)</code></pre>
                 catalog and manage your video game collection.
               </p>
               <div class="meta">
-                <span class="tag">2026</span><span class="tag">HTML5</span
+                <span class="tag">2025</span><span class="tag">HTML5</span
                 ><span class="tag">CSS3</span
                 ><span class="tag">Vanilla JS</span>
               </div>
@@ -671,13 +668,21 @@ console.log(res.status)</code></pre>
                 <span>application</span
                 ><span class="repo">emulator-frontend</span>
               </div>
+              <img
+                class="shot"
+                src="images/emulator-frontend.webp"
+                alt="Emulator frontend showing a game library, a game details panel and an NES game running"
+                width="1200"
+                height="750"
+                decoding="async"
+              />
               <h3>Emulator Frontend</h3>
               <p>
                 A CRUD application with a relational database to manage NES game
                 collections, view manuals, and play the games.
               </p>
               <div class="meta">
-                <span class="tag">2026</span><span class="tag">C#</span
+                <span class="tag">2025</span><span class="tag">C#</span
                 ><span class="tag">MySQL</span
                 ><span class="tag">Visual Studio</span>
               </div>
@@ -745,9 +750,6 @@ console.log(res.status)</code></pre>
             <div class="gh-foot">
               <span class="gh-note" id="gh-note"
                 >$ gh activity --user Joshua-Arellano</span
-              >
-              <span class="gh-note kbd-hint"
-                >press <span class="kbd">S</span> to toggle JS features</span
               >
             </div>
           </div>
@@ -1144,6 +1146,14 @@ console.log(res.status)</code></pre>
               >
               <span class="arrow" aria-hidden="true">&rarr;</span>
             </a>
+            <a class="contact-link" href="resume.pdf" download>
+              <span
+                ><span class="k">Résumé</span><br /><span class="v"
+                  >PDF · one page</span
+                ></span
+              >
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
             <div class="contact-link" aria-hidden="true">
               <span
                 ><span class="k">Status</span><br /><span class="v accent"
@@ -1182,7 +1192,6 @@ console.log(res.status)</code></pre>
             sections</span
           >
           <span><span class="kbd">T</span> theme</span>
-          <span><span class="kbd">S</span> toggle JS</span>
           <span><span class="kbd">~</span> terminal</span>
           <span><span class="kbd">?</span> shortcuts</span>
         </div>
@@ -1263,10 +1272,6 @@ console.log(res.status)</code></pre>
           <div class="row">
             <span>Random theme</span
             ><span class="keys"><span class="kbd">R</span></span>
-          </div>
-          <div class="row">
-            <span>Toggle JS features</span
-            ><span class="keys"><span class="kbd">S</span></span>
           </div>
           <div class="row">
             <span>Open terminal</span
