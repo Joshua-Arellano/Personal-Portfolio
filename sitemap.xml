@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://josh-a.dev/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://josh-a.dev/blog/making-my-issue-tracker.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://josh-a.dev/blog/my-homelab-setup.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://josh-a.dev/blog/learning-type-safe-languages.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://josh-a.dev/blog/building-cli-tui-tools.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+</urlset>

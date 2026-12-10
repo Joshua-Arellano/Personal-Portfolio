@@ -40,12 +40,11 @@
     <title>josh-a.dev — Joshua Arellano, developer</title>
     <meta
       name="description"
-      content="Joshua Arellano — Application & Web Development student building type-safe APIs, CLIs and web apps. Ranken Technical College '27. Homelab, open source and terminal maximalist."
+      content="Joshua Arellano — Application & Web Development student building type-safe APIs, CLIs and web apps. Ranken Technical College '27."
     />
     <meta name="author" content="Joshua Arellano" />
 
-    <!-- Open Graph / link previews. Deliberately text-only: no og:image, so
-         shares render as a compact card instead of a large portrait. -->
+    <!-- Open Graph / link previews. og.png is the matching 1200×630 card. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="josh-a.dev" />
     <meta
@@ -58,7 +57,14 @@
     />
     <meta property="og:url" content="https://josh-a.dev/" />
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://josh-a.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Joshua Arellano — developer, josh-a.dev"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
       content="josh-a.dev — Joshua Arellano, developer"
@@ -67,6 +73,7 @@
       name="twitter:description"
       content="Type-safe APIs, CLIs and web apps. Ranken Technical College '27."
     />
+    <meta name="twitter:image" content="https://josh-a.dev/og.png" />
 
     <!-- Inline SVG favicon: one less file to ship, themed by hand. -->
     <link
@@ -256,7 +263,7 @@
             <li class="tag">Ranken Technical College</li>
             <li class="tag">Graduating 2027</li>
             <li class="tag">Open to work</li>
-            <li class="tag">Open source only</li>
+            <li class="tag">Open source + product</li>
           </ul>
           <div class="cta">
             <a class="btn primary" href="#projects"
@@ -299,7 +306,7 @@
        ====================================================================== -->
       <section class="panel" id="about" aria-labelledby="about-title">
         <div class="panel-hd">
-          <span class="t" id="about-title">About Me</span>
+          <h2 class="t" id="about-title">About Me</h2>
           <span class="dot" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
         <div class="panel-bd">
@@ -371,7 +378,7 @@
        ====================================================================== -->
       <section class="panel" id="skills" aria-labelledby="skills-title">
         <div class="panel-hd">
-          <span class="t" id="skills-title">Skills</span>
+          <h2 class="t" id="skills-title">Skills</h2>
           <span class="mono">stack --list</span>
         </div>
         <div class="panel-bd">
@@ -427,7 +434,7 @@
        ====================================================================== -->
       <section class="panel" id="projects" aria-labelledby="projects-title">
         <div class="panel-hd">
-          <span class="t" id="projects-title">Projects</span>
+          <h2 class="t" id="projects-title">Projects</h2>
           <span class="mono">filter --tag</span>
         </div>
         <div class="panel-bd">
@@ -493,8 +500,19 @@
                   <li class="tag">MongoDB</li>
                   <li class="tag">Better Auth</li>
                   <li class="tag">In progress</li>
+                  <li class="tag">2026</li>
                 </ul>
               </div>
+
+              <img
+                class="shot"
+                src="images/issue-tracker.webp"
+                alt="Exploitibur issue board with Open, In progress and Closed columns of reported issues"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
 
               <div class="case-cards">
                 <article class="case-card">
@@ -582,13 +600,23 @@ console.log(res.status)</code></pre>
               <div class="ph">
                 <span>web app</span><span class="repo">weather-app</span>
               </div>
+              <img
+                class="shot"
+                src="images/weather-app.webp"
+                alt="Weather app with a search field for a location over a forest photo"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
               <h3>A clean, responsive weather app built with React.</h3>
               <p>
                 Enter any city and get real-time weather data from
                 OpenWeatherMap.
               </p>
               <div class="meta">
-                <span class="tag">React.js</span
+                <span class="tag">2026</span
+                ><span class="tag">React.js</span
                 ><span class="tag">OpenWeatherMap API</span>
               </div>
               <div class="foot">
@@ -607,13 +635,23 @@ console.log(res.status)</code></pre>
               <div class="ph">
                 <span>web app</span><span class="repo">vidya-finale</span>
               </div>
+              <img
+                class="shot"
+                src="images/vidya-finale.webp"
+                alt="Video game library with a search sidebar, an add-game form and a row of N64 game covers"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
               <h3>Video Game Storage</h3>
               <p>
                 My final project for AWD1000 — a fully functional web app to
                 catalog and manage your video game collection.
               </p>
               <div class="meta">
-                <span class="tag">HTML5</span><span class="tag">CSS3</span
+                <span class="tag">2026</span><span class="tag">HTML5</span
+                ><span class="tag">CSS3</span
                 ><span class="tag">Vanilla JS</span>
               </div>
               <div class="foot">
@@ -639,7 +677,8 @@ console.log(res.status)</code></pre>
                 collections, view manuals, and play the games.
               </p>
               <div class="meta">
-                <span class="tag">C#</span><span class="tag">MySQL</span
+                <span class="tag">2026</span><span class="tag">C#</span
+                ><span class="tag">MySQL</span
                 ><span class="tag">Visual Studio</span>
               </div>
               <div class="foot">
@@ -720,7 +759,7 @@ console.log(res.status)</code></pre>
        ====================================================================== -->
       <section class="panel" id="resume" aria-labelledby="resume-title">
         <div class="panel-hd">
-          <span class="t" id="resume-title">Résumé</span>
+          <h2 class="t" id="resume-title">Résumé</h2>
           <span class="mono">export --pdf</span>
         </div>
         <div class="panel-bd">
@@ -972,8 +1011,8 @@ console.log(res.status)</code></pre>
        ====================================================================== -->
       <section class="panel" id="blog" aria-labelledby="blog-title">
         <div class="panel-hd">
-          <span class="t" id="blog-title">Blog</span>
-          <span class="mono">drafts</span>
+          <h2 class="t" id="blog-title">Blog</h2>
+          <span class="mono">writing</span>
         </div>
         <div class="panel-bd flush">
           <div class="post-list js-reveal">
@@ -1049,7 +1088,7 @@ console.log(res.status)</code></pre>
        ====================================================================== -->
       <section class="panel" id="contact" aria-labelledby="contact-title">
         <div class="panel-hd">
-          <span class="t" id="contact-title">Contact</span>
+          <h2 class="t" id="contact-title">Contact</h2>
           <span class="mono">open to opportunities</span>
         </div>
         <div class="panel-bd flush">
@@ -1101,19 +1140,6 @@ console.log(res.status)</code></pre>
               <span
                 ><span class="k">Stack Overflow</span><br /><span class="v"
                   >/users/josh-a</span
-                ></span
-              >
-              <span class="arrow" aria-hidden="true">&rarr;</span>
-            </a>
-            <a
-              class="contact-link"
-              href="https://josh-a.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span
-                ><span class="k">Website</span><br /><span class="v"
-                  >josh-a.dev</span
                 ></span
               >
               <span class="arrow" aria-hidden="true">&rarr;</span>
