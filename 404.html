@@ -1,0 +1,128 @@
+<!doctype html>
+<!--
+  ============================================================================
+  josh-a.dev  ·  404
+  ---------------------------------------------------------------------------
+  Served by the host for any missing path, so every asset and link here is
+  absolute (/styles.css, /app.js, /) — the page must work at any depth and with
+  JavaScript off. Chrome only: the wordmark, the theme picker and a way home.
+  ============================================================================
+-->
+<html lang="en" dir="ltr" data-theme="tokyo-night" data-js="on" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#1a1b26" />
+    <meta name="robots" content="noindex" />
+
+    <title>404 — page not found · josh-a.dev</title>
+    <meta
+      name="description"
+      content="That path does not exist on josh-a.dev. Head back to the portfolio."
+    />
+    <meta name="author" content="Joshua Arellano" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231a1b26'/><rect x='4' y='4' width='24' height='24' fill='none' stroke='%239ece6a' stroke-width='2'/><text x='16' y='23' font-family='monospace' font-size='16' fill='%239ece6a' text-anchor='middle'>j</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    />
+
+    <!-- Restores the saved theme before first paint, same as every other page. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        /* JS is running, so drop the no-js class straight away. */
+        root.classList.remove("no-js");
+        try {
+          var t = localStorage.getItem("josh-a.dev:theme");
+          if (t && /^[a-z0-9-]+$/.test(t)) root.setAttribute("data-theme", t);
+          else if (
+            window.matchMedia &&
+            matchMedia("(prefers-color-scheme: light)").matches
+          )
+            root.setAttribute("data-theme", "tokyo-night");
+          if (localStorage.getItem("josh-a.dev:js") === "0")
+            root.setAttribute("data-js", "off");
+        } catch (e) {
+          /* private mode / file:// — defaults are fine */
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="postbar">
+      <div class="postbar-inner">
+        <a class="brand" href="/" aria-label="josh-a.dev — home">
+          <span class="mark mono" aria-hidden="true">J</span>
+          <b class="mono">josh-a<span>.dev</span></b>
+        </a>
+        <span class="label">404</span>
+        <span class="tools">
+          <select
+            class="js-only"
+            id="theme-select"
+            aria-label="Choose a colour theme"
+          >
+            <option value="tokyo-night">tokyo-night</option>
+          </select>
+          <a class="btn sm" href="/">&larr; Portfolio</a>
+        </span>
+      </div>
+    </header>
+
+    <main class="post-main" id="main">
+      <article class="post-article">
+        <header>
+          <p class="post-meta">
+            <span class="accent">404</span>
+            <span>no such path</span>
+          </p>
+          <h1>Nothing here.</h1>
+          <p class="post-lede">
+            The page you asked for does not exist — maybe it moved, maybe it was
+            never written. The portfolio is still where you left it.
+          </p>
+        </header>
+
+        <div class="post-body">
+          <p>
+            Try the home page, or jump straight to the
+            <a href="/#projects">projects</a> or
+            <a href="/#contact">contact</a> sections.
+          </p>
+          <p>
+            <a class="btn primary" href="/">Back to josh-a.dev</a>
+            <a class="btn" href="/#blog">Read the blog</a>
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site">
+      <div class="foot-inner">
+        <span
+          >&copy; <span id="year">2026</span> Joshua Arellano &middot; built
+          with plain HTML/CSS/JS</span
+        >
+        <span><a href="/">Portfolio</a> &middot; <a href="/#blog">Blog</a></span>
+      </div>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
