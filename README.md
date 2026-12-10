@@ -53,9 +53,11 @@ reached from the internet. The tunnel only carries HTTP, so a CI runner has no
 way to open an SSH connection to it. Running `/opt/portfolio/deploy.sh` on the
 server does the same thing on demand.
 
-HTML, CSS and JS revalidate every five minutes at the edge, so a push lands
-without a cache purge. Images and fonts are cached for a year; rename a file
-when its content changes, because the URL is the version.
+Cloudflare keeps its own copy of the HTML, CSS and JS, so a push can sit behind
+an older file even after the server has pulled. The stylesheet and script links
+carry an `?v=` query: bump it in `index.html`, `404.html` and the posts when a
+CSS or JS change has to appear at once. Images and fonts are cached for a year;
+rename a file when its content changes, because the URL is the version.
 
 The home server is not meant to be a single point of failure.
 [`worker/`](worker/README.md) holds a Cloudflare Worker that would serve the same
