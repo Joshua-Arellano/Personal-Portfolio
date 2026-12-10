@@ -229,9 +229,9 @@
   var progressBar = $("progress-bar");
   var footerEl = document.querySelector("footer.site");
 
-  /* Anchor offset. The header grows when the nav wraps onto a second row on
-     phones, so measure it and hand the number to scroll-padding-top; anchor
-     jumps and scrollIntoView() then land exactly below the bar. */
+  /* Anchor offset. The header keeps one row at every width, but its measured
+     height still drives scroll-padding-top so anchor jumps and scrollIntoView()
+     land exactly below the sticky bar. */
   function headerOffset() {
     return (header ? header.offsetHeight : 52) + 12;
   }
@@ -391,32 +391,7 @@
   requestFrame();
 
   /* =========================================================================
-     5 · SCROLL REVEAL
-     ========================================================================= */
-  var reveals = Array.from(document.querySelectorAll(".js-reveal"));
-  if ("IntersectionObserver" in window && reveals.length) {
-    var ro = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            ro.unobserve(e.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
-    );
-    reveals.forEach(function (el) {
-      ro.observe(el);
-    });
-  } else {
-    reveals.forEach(function (el) {
-      el.classList.add("in");
-    });
-  }
-
-  /* =========================================================================
-     6 · PROJECT FILTERING
+     5 · PROJECT FILTERING
      ========================================================================= */
   var fbtns = Array.from(document.querySelectorAll(".fbtn"));
   var cards = Array.from(document.querySelectorAll("#pgrid > *"));
@@ -447,7 +422,7 @@
   if (fbtns.length) applyFilter("all");
 
   /* =========================================================================
-     7 · GITHUB CONTRIBUTION BLOCK
+     6 · GITHUB CONTRIBUTION BLOCK
      ---------------------------------------------------------------------------
      Live data from GitHub's public contribution calendar, read through the
      free github-contributions-api. The calendar is not exposed by the REST
@@ -735,16 +710,70 @@
   }
 
   /* =========================================================================
-     8 · OVERLAYS + TERMINAL
+     7 · OVERLAYS + TERMINAL
      ========================================================================= */
   var overlays = { terminal: $("terminal"), keys: $("keys") };
   var lastFocus = null;
+
+  /* A dialog is modal for everyone, not just the mouse: take the page behind
+     it out of the tab order and the accessibility tree, lock the scroll, and
+     keep Tab inside the card. Native <dialog> would do this; the markup is a
+     plain div, so this is the same contract by hand. */
+  var pageEls = [
+    document.querySelector("header.topbar"),
+    $("main"),
+    document.querySelector("footer.site"),
+    document.querySelector(".skip"),
+  ];
+  function setPageInert(on) {
+    pageEls.forEach(function (el) {
+      if (!el) return;
+      if (on) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  }
+  function syncModal() {
+    var open = anyOpen();
+    root.classList.toggle("overlay-open", open);
+    setPageInert(open);
+  }
+
+  function openOverlayEl() {
+    var found = null;
+    Object.keys(overlays).forEach(function (n) {
+      if (overlays[n] && overlays[n].classList.contains("open"))
+        found = overlays[n];
+    });
+    return found;
+  }
+  function trapTab(e) {
+    var el = openOverlayEl();
+    if (!el) return;
+    var items = el.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    if (!items.length) return;
+    var first = items[0],
+      last = items[items.length - 1],
+      active = document.activeElement;
+    if (!el.contains(active)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    } else if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 
   function openOverlay(name) {
     var el = overlays[name];
     if (!el) return;
     lastFocus = document.activeElement;
     el.classList.add("open");
+    syncModal();
     if (name === "terminal") {
       termBoot();
       var inp = $("term-input");
@@ -759,7 +788,13 @@
     var el = overlays[name];
     if (!el) return;
     el.classList.remove("open");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    syncModal();
+    /* A keyboard-opened overlay has no opener to return to; drop focus rather
+       than leave it on a now hidden input. */
+    if (lastFocus && lastFocus !== document.body && lastFocus.focus)
+      lastFocus.focus();
+    else if (document.activeElement && document.activeElement.blur)
+      document.activeElement.blur();
   }
   function closeAll() {
     Object.keys(overlays).forEach(function (n) {
@@ -876,7 +911,7 @@
             "</span> — developer in training",
         );
         termWrite(
-          '<span class="t-muted">Ranken Technical College \'26 · ' +
+          '<span class="t-muted">Ranken Technical College \'27 · ' +
             SITE.host +
             "</span>",
         );
@@ -1093,7 +1128,7 @@
   }
 
   /* =========================================================================
-     9 · KEYBOARD SHORTCUTS
+     8 · KEYBOARD SHORTCUTS
      ========================================================================= */
   function isTyping(t) {
     if (!t) return false;
@@ -1112,8 +1147,18 @@
       return;
     }
 
-    /* The ~ key toggles the terminal from anywhere. */
-    if ((e.key === "~" || e.key === "`") && !e.ctrlKey && !e.metaKey) {
+    /* Tab cycles inside an open overlay and never reaches the inert page. */
+    if (e.key === "Tab" && anyOpen()) {
+      trapTab(e);
+      return;
+    }
+
+    /* Never steal a key from a text field: `~` has to type like any other
+       character in the terminal input. */
+    if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    /* The ~ key toggles the terminal from anywhere else. */
+    if (e.key === "~" || e.key === "`") {
       if (
         overlays.terminal &&
         overlays.terminal.classList.contains("open")
@@ -1124,7 +1169,6 @@
       return;
     }
 
-    if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (anyOpen()) return;
 
     var k = e.key;
@@ -1145,10 +1189,6 @@
       randomTheme();
       return;
     }
-    if (k === "s" || k === "S") {
-      setJs(!jsOn);
-      return;
-    }
     if (k === "c" || k === "C") {
       copyText(SITE.email, "email");
       return;
@@ -1159,7 +1199,7 @@
   });
 
   /* =========================================================================
-     10 · COPY TO CLIPBOARD
+     9 · COPY TO CLIPBOARD
      ========================================================================= */
   var toast = $("toast"),
     toastTimer = null;
@@ -1207,7 +1247,7 @@
   );
 
   /* =========================================================================
-     11 · RÉSUMÉ — print
+     10 · RÉSUMÉ — print
      ---------------------------------------------------------------------------
      The download is a real resume.pdf sitting beside index.html, linked with a
      plain <a download>, so it needs no JavaScript. This only wires the button
@@ -1222,7 +1262,7 @@
     });
 
   /* =========================================================================
-     12 · BLOG POST PAGES
+     11 · BLOG POST PAGES
      ---------------------------------------------------------------------------
      Post pages live in blog/ and reuse this file. They have no sections and no
      nav, so everything above quietly no-ops — every lookup is guarded. What
@@ -1268,7 +1308,7 @@
   }
 
   /* =========================================================================
-     13 · INIT
+     12 · INIT
      ========================================================================= */
   var yearEl = $("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
