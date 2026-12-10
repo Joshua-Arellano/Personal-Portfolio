@@ -92,7 +92,7 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="../styles.css?v=20261210b" />
+    <link rel="stylesheet" href="../styles.css?v=20261210c" />
 
     <script type="application/ld+json">
       {
@@ -178,13 +178,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 >Exploitibur</a
-              >, deployed on Cloud Run, and the
-              <a
-                href="https://github.com/Joshua-Arellano/issue-tracker"
-                target="_blank"
-                rel="noopener noreferrer"
-                >source is on GitHub</a
-              >.
+              >, deployed on Cloud Run.
             </p>
 
             <h2 id="the-problem">The problem</h2>
@@ -381,20 +375,14 @@ password  sudo12345</code></pre>
                 rel="noopener noreferrer"
                 >issue-tracker.josh-a.dev</a
               >
-              and run this in the browser console. The relative URL keeps the
-              request on the same origin, so the session cookie lands where the
-              app expects it:
+              and sign in with the demo account. The form posts to
+              <code>/api/auth/sign-in/email</code>, and the session cookie lands
+              on the same origin.
             </p>
-            <pre><code>const res = await fetch('/api/auth/sign-in/email', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ email: 'admin@root.com', password: 'sudo12345' }),
-})
-console.log(res.status)</code></pre>
             <p>
-              A <code>200</code> sets the session cookie and the next request
-              to <code>/issues</code> is authenticated. Without it, every
-              guarded route answers <code>401</code> with
+              A successful sign-in sets the cookie, and the next request to
+              <code>/issues</code> is authenticated. Without it, every guarded
+              route answers <code>401</code> with
               <code>{ "error": "Please sign in first" }</code>.
               <code>/api/me</code> is the quickest way to confirm the session
               and see the role.
@@ -476,6 +464,6 @@ console.log(res.status)</code></pre>
       </div>
     </footer>
 
-    <script src="../app.js?v=20261210b" defer></script>
+    <script src="../app.js?v=20261210c" defer></script>
   </body>
 </html>

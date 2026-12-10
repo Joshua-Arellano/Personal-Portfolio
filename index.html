@@ -134,7 +134,7 @@
       }
     </script>
 
-    <link rel="stylesheet" href="styles.css?v=20261210b" />
+    <link rel="stylesheet" href="styles.css?v=20261210c" />
   </head>
 
   <body>
@@ -560,18 +560,12 @@
               <div class="case-demo">
                 <p>
                   <b>Demo login</b> — <code>admin@root.com</code> /
-                  <code>sudo12345</code>, a technical manager. Open the live
-                  site, then run this in the browser console:
+                  <code>sudo12345</code>, a technical manager. Sign in on the
+                  live site to browse the board.
                 </p>
-                <pre><code>const res = await fetch('/api/auth/sign-in/email', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ email: 'admin@root.com', password: 'sudo12345' }),
-})
-console.log(res.status)</code></pre>
                 <p class="hint">
-                  <code>200</code> means the session cookie is set; the API
-                  answers <code>401</code> without it.
+                  Every guarded route answers <code>401</code> without a
+                  session.
                 </p>
               </div>
 
@@ -583,12 +577,6 @@ console.log(res.status)</code></pre>
                     target="_blank"
                     rel="noopener noreferrer"
                     >View site &rarr;</a
-                  >
-                  <a
-                    href="https://github.com/Joshua-Arellano/issue-tracker"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Repo &rarr;</a
                   >
                 </span>
               </div>
@@ -1300,6 +1288,6 @@ console.log(res.status)</code></pre>
     <!-- Copy feedback -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=20261210b" defer></script>
+    <script src="app.js?v=20261210c" defer></script>
   </body>
 </html>
