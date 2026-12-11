@@ -22,6 +22,14 @@ A few keys do things: `1`–`7` jump between sections, `T` cycles the theme, `S`
 switches the JavaScript-powered extras off and on, `~` opens the terminal, and
 `?` brings up the shortcut sheet.
 
+## The featured demo
+
+The API Issue Tracker card on `index.html` advertises a live demo account. The
+database behind it is seeded with 240 issues, 15 accounts covering every role
+and two no-role users, 706 comments, 351 test cases, 246 time logs and 18
+discussions. The card names the login; the live site is
+<https://exploitibur.tech>. The seed script lives in the issue-tracker repo.
+
 ## The résumé
 
 `resume.pdf` is typeset from `resume.ms` with groff, so the PDF and the résumé

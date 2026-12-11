@@ -132,7 +132,7 @@ Splits the app from the server so the integration suite runs without a live data
 .ps 8.6
 .vs 10p
 \fIDeployed on Cloud Run:\fR \c
-.pdfhref W -D https://issue-tracker.josh-a.dev -- issue-tracker.josh-a.dev
+.pdfhref W -D https://exploitibur.tech -- exploitibur.tech
 .ps 9
 .vs 10.5p
 
