@@ -19,8 +19,8 @@
 .pl 11i
 .nr HM 0.35i
 .nr FM 0.35i
-.po 0.7i
-.ll 7.1i
+.po 0.6i
+.ll 7.3i
 .ps 9
 .vs 10.5p
 
@@ -43,7 +43,7 @@
 .\" resetting the indent alone does not restore it, so blocks start here.
 .de RS
 .in 0
-.ll 7.1i
+.ll 7.3i
 ..
 
 .de SHD
@@ -54,14 +54,14 @@
 .ft R
 .br
 .sp 0.04v
-\\l'7.1i'
+\\l'7.3i'
 .sp 0.07v
 ..
 
 .\" entry line: what it is on the left, dates or stack hard right
 .de ENT
 .RS
-.sp 0.14v
+.sp 0.11v
 .tl @\\fB\\$1\\fR@ @\\$2@
 ..
 
@@ -69,7 +69,7 @@
 .de BUL
 .RS
 .in 0.22i
-.ll 6.88i
+.ll 7.08i
 .ti -0.22i
 \(bu\ 
 ..
@@ -98,21 +98,19 @@ Application & Web Development Student \(em Backend / TypeScript
 .SHD SUMMARY
 .nh
 Application & Web Development student (expected 2027) building type-safe APIs and
-developer tooling. Designed and deployed an API in TypeScript and Express with 17
-REST endpoints, Zod-validated input and MongoDB, and built this site from scratch
-with no framework.
-Seeking a 2027 backend or full-stack internship.
+developer tooling: an API in TypeScript and Express with 17 REST endpoints and Zod
+validation, plus this site by hand. Seeking a 2027 backend or full-stack internship.
 .hy
 
 .SHD SKILLS
 .RS
 \fBLanguages:\fR TypeScript, JavaScript, C#, SQL, Lua, HTML/CSS
 .sp 0.07v
-\fBFrameworks:\fR React, Express, Node.js, .NET / ASP.NET
+\fBFrameworks:\fR React, Next.js, Express, Node.js, .NET / ASP.NET
 .sp 0.07v
-\fBData:\fR MongoDB, MySQL
+\fBData:\fR MongoDB, PostgreSQL, MySQL
 .sp 0.07v
-\fBTools:\fR Git, Linux (Arch), Zod, REST, Vite
+\fBTools:\fR Git, Linux (Arch), Zod, REST, Vite, Shopify
 
 .SHD PROJECTS
 .ENT "Exploitibur" "TypeScript \(em Express \(em MongoDB \(em Zod \(em Better Auth"
@@ -120,14 +118,13 @@ Seeking a 2027 backend or full-stack internship.
 17 REST endpoints under /issues covering create, triage, assignment, comments,
 test cases and time logging.
 .BUL
-Validates every body, query and parameter with Zod at the edge, so a malformed id
-or an invalid status returns a 400 naming the field instead of reaching a controller.
+Validates every body, query and parameter with Zod at the edge; bad input returns a 400
+naming the field instead of reaching a controller.
 .BUL
-Models one issue as one document \(em embedded comments, test cases and time logs \(em
-so reads stay a single lookup; listing supports search and pagination with a page
-size capped at 50.
+Stores one issue as one document with embedded comments, test cases and time logs, so
+reads are a single lookup; listing adds search and pagination.
 .BUL
-Splits the app from the server so the integration suite runs without a live database.
+Separates the app from the server so the integration suite runs without a live database.
 .RS
 .ps 8.6
 .vs 10p
@@ -135,6 +132,11 @@ Splits the app from the server so the integration suite runs without a live data
 .pdfhref W -D https://exploitibur.tech -- exploitibur.tech
 .ps 9
 .vs 10.5p
+
+.ENT "Snacking Spider Hobbies" "Next.js \(em TypeScript \(em Shopify \(em Supabase"
+.BUL
+Storefront for a crochet studio: Shopify catalogue and checkout, Supabase commissions and
+chat, plus a role-guarded owner dashboard for listings, orders and content.
 
 .ENT "josh-a.dev" "HTML \(em CSS \(em JavaScript"
 .BUL
@@ -146,14 +148,8 @@ leaves every section readable.
 
 .ENT "Weather App" "React \(em OpenWeatherMap"
 .BUL
-React app that fetches live weather for any city and renders it responsively.
-.RS
-.ps 8.6
-.vs 10p
-\fILinks:\fR \c
-.pdfhref W -D https://joshua-arellano.github.io/weather-app/ -- joshua-arellano.github.io/weather-app
-.ps 9
-.vs 10.5p
+React app that fetches live weather for any city and renders it responsively;
+open source at github.com/Joshua-Arellano/weather-app.
 
 .ENT "Video Game Storage" "HTML5 \(em CSS3 \(em Vanilla JS"
 .BUL
@@ -180,8 +176,6 @@ across two summer seasons.
 .SHD EDUCATION
 .ENT "Ranken Technical College" "2025 \(en 2027"
 .RS
-Application & Web Development (AWD)
-.BUL
-Capstone: full-stack web apps and database-driven desktop tools.
+Application & Web Development (AWD) \(em capstone in full-stack web apps and database-driven desktop tools.
 
 .ENT "Pacific High School \(em Diploma" "2019 \(en 2025"

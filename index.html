@@ -121,7 +121,7 @@
         "url": "https://josh-a.dev/",
         "jobTitle": "Developer",
         "email": "contact@josh-a.dev",
-        "knowsAbout": ["TypeScript", "Rust", "Go", "C#", "Open Source"],
+        "knowsAbout": ["TypeScript", "Next.js", "Rust", "Go", "C#", "Shopify", "Supabase", "Open Source"],
         "alumniOf": {
           "@type": "CollegeOrUniversity",
           "name": "Ranken Technical College"
@@ -134,7 +134,7 @@
       }
     </script>
 
-    <link rel="stylesheet" href="styles.css?v=20261211" />
+    <link rel="stylesheet" href="styles.css?v=20261211b" />
   </head>
 
   <body>
@@ -476,7 +476,7 @@
               API
             </button>
             <span class="fcount" id="filter-count" aria-live="polite"
-              >showing 4 / 4</span
+              >showing 5 / 5</span
             >
           </div>
 
@@ -506,10 +506,10 @@
 
               <img
                 class="shot"
-                src="images/issue-tracker.webp"
-                alt="Exploitibur issue board with Open, In progress and Closed columns of reported issues"
-                width="1200"
-                height="750"
+                src="images/issue-tracker-20261211.webp"
+                alt="Exploitibur board with Open, In progress and Closed columns of issues assigned across the team"
+                width="2400"
+                height="1500"
                 decoding="async"
               />
 
@@ -580,6 +580,51 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     >View site &rarr;</a
+                  >
+                </span>
+              </div>
+            </article>
+
+            <!-- Snacking Spider Hobbies -->
+            <article class="pcard" data-tags="web-app">
+              <div class="ph">
+                <span>web app</span
+                ><span class="repo">snacking-spider</span>
+              </div>
+              <img
+                class="shot"
+                src="images/snacking-spider-20261211.webp"
+                alt="Snacking Spider Hobbies shop with crochet plushies, prices, and made-to-order badges"
+                width="2400"
+                height="1500"
+                decoding="async"
+              />
+              <h3>Snacking Spider Hobbies</h3>
+              <p>
+                Storefront for a one-person crochet studio: Shopify catalogue and
+                hosted checkout, Supabase commissions, gallery and chat, and an
+                owner dashboard for the rest.
+              </p>
+              <div class="meta">
+                <span class="tag">2026</span><span class="tag">Next.js</span
+                ><span class="tag">TypeScript</span
+                ><span class="tag">Shopify</span
+                ><span class="tag">Supabase</span>
+              </div>
+              <div class="foot">
+                <span>Demo</span>
+                <span class="links">
+                  <a
+                    href="https://joshua-arellano.github.io/snacking-spider-hobbies/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >View site &rarr;</a
+                  >
+                  <a
+                    href="https://github.com/Joshua-Arellano/snacking-spider-hobbies"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Repo &rarr;</a
                   >
                 </span>
               </div>
@@ -816,10 +861,9 @@
                 <h4>Summary</h4>
                 <p>
                   Application &amp; Web Development student (expected 2027)
-                  building type-safe APIs and developer tooling. Designed and
-                  deployed a TypeScript/Express API with 17 REST endpoints,
-                  Zod-validated input and MongoDB, and built this site from
-                  scratch with no framework. Seeking a 2027 backend or
+                  building type-safe APIs and developer tooling: an API in
+                  TypeScript and Express with 17 REST endpoints and Zod
+                  validation, plus this site by hand. Seeking a 2027 backend or
                   full-stack internship.
                 </p>
               </section>
@@ -827,9 +871,9 @@
               <section class="rblock">
                 <h4>Skills</h4>
                 <p><b>Languages:</b> TypeScript, JavaScript, C#, SQL, Lua, HTML/CSS</p>
-                <p><b>Frameworks:</b> React, Express, Node.js, .NET / ASP.NET</p>
-                <p><b>Data:</b> MongoDB, MySQL</p>
-                <p><b>Tools:</b> Git, Linux (Arch), Zod, REST, Vite</p>
+                <p><b>Frameworks:</b> React, Next.js, Express, Node.js, .NET / ASP.NET</p>
+                <p><b>Data:</b> MongoDB, PostgreSQL, MySQL</p>
+                <p><b>Tools:</b> Git, Linux (Arch), Zod, REST, Vite, Shopify</p>
               </section>
 
               <section class="rblock">
@@ -846,23 +890,43 @@
                     </li>
                     <li>
                       Validates every body, query and parameter with Zod at the
-                      edge, so a malformed id or an invalid status returns a 400
-                      naming the field instead of reaching a controller.
+                      edge; bad input returns a 400 naming the field instead of
+                      reaching a controller.
                     </li>
                     <li>
-                      Models one issue as one document — embedded comments, test
-                      cases and time logs — so reads stay a single lookup;
-                      listing supports search and pagination with a page size
-                      capped at 50.
+                      Stores one issue as one document with embedded comments,
+                      test cases and time logs, so reads are a single lookup;
+                      listing adds search and pagination.
                     </li>
                     <li>
-                      Splits the app from the server so the integration suite
+                      Separates the app from the server so the integration suite
                       runs without a live database.
                     </li>
                   </ul>
                   <p>
                     Deployed on Cloud Run:
                     <a href="https://exploitibur.tech">exploitibur.tech</a>
+                  </p>
+                </div>
+
+                <div class="entry">
+                  <div class="ehead">
+                    <b>Snacking Spider Hobbies</b
+                    ><span>Next.js · TypeScript · Shopify · Supabase</span>
+                  </div>
+                  <ul>
+                    <li>
+                      Storefront for a crochet studio: Shopify catalogue and
+                      checkout, Supabase commissions and chat, plus a
+                      role-guarded owner dashboard for listings, orders and
+                      content.
+                    </li>
+                  </ul>
+                  <p>
+                    <a
+                      href="https://joshua-arellano.github.io/snacking-spider-hobbies/"
+                      >joshua-arellano.github.io/snacking-spider-hobbies</a
+                    >
                   </p>
                 </div>
 
@@ -965,13 +1029,10 @@
                   <div class="ehead">
                     <b>Ranken Technical College</b><span>2025 – 2027</span>
                   </div>
-                  <p>Application &amp; Web Development (AWD)</p>
-                  <ul>
-                    <li>
-                      Capstone: full-stack web apps and database-driven desktop
-                      tools.
-                    </li>
-                  </ul>
+                  <p>
+                    Application &amp; Web Development (AWD) — capstone in
+                    full-stack web apps and database-driven desktop tools.
+                  </p>
                 </div>
                 <div class="entry">
                   <div class="ehead">
@@ -1313,6 +1374,6 @@
     <!-- Copy feedback -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=20261211" defer></script>
+    <script src="app.js?v=20261211b" defer></script>
   </body>
 </html>

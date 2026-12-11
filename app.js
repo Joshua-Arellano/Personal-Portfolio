@@ -932,18 +932,21 @@
           '<span class="t-key">languages</span>   HTML/CSS · JS/TS · C# · Lua',
         );
         termWrite(
-          '<span class="t-key">frameworks</span>  .NET · React/Vite · Express',
+          '<span class="t-key">frameworks</span>  .NET · React/Vite · Next.js · Express',
         );
         termWrite(
-          '<span class="t-key">databases</span>   MongoDB · MySQL',
+          '<span class="t-key">databases</span>   MongoDB · PostgreSQL · MySQL',
         );
         termWrite(
-          '<span class="t-key">tools</span>       Arch · NeoVim · Git · Ollama · OpenCode',
+          '<span class="t-key">tools</span>       Arch · NeoVim · Git · Ollama · OpenCode · Shopify',
         );
         break;
       case "projects":
         termWrite(
           '<span class="t-strong">Exploitibur</span>         <span class="t-muted">MERN · TypeScript · in progress</span>',
+        );
+        termWrite(
+          '<span class="t-strong">Snacking Spider</span>     <span class="t-muted">Next.js · Shopify · Supabase</span>',
         );
         termWrite(
           '<span class="t-strong">Weather App</span>         <span class="t-muted">React.js · OpenWeatherMap</span>',
