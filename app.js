@@ -943,7 +943,7 @@
         break;
       case "projects":
         termWrite(
-          '<span class="t-strong">API Issue Tracker</span>   <span class="t-muted">MERN · TypeScript · in progress</span>',
+          '<span class="t-strong">Exploitibur</span>         <span class="t-muted">MERN · TypeScript · in progress</span>',
         );
         termWrite(
           '<span class="t-strong">Weather App</span>         <span class="t-muted">React.js · OpenWeatherMap</span>',

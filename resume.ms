@@ -115,7 +115,7 @@ Seeking a 2027 backend or full-stack internship.
 \fBTools:\fR Git, Linux (Arch), Zod, REST, Vite
 
 .SHD PROJECTS
-.ENT "API Issue Tracker" "TypeScript \(em Express \(em MongoDB \(em Zod \(em Better Auth"
+.ENT "Exploitibur" "TypeScript \(em Express \(em MongoDB \(em Zod \(em Better Auth"
 .BUL
 17 REST endpoints under /issues covering create, triage, assignment, comments,
 test cases and time logging.
