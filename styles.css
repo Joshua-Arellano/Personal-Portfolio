@@ -1126,9 +1126,9 @@ main {
   flex: 1 1 240px;
   min-width: 0;
 }
-/* Project screenshot. Square framed like everything else. The markup carries
-   width/height (1200×750, 8:5), so `height: auto` reserves the exact box and
-   never crops the shot. */
+/* Project screenshot. Square framed like everything else. Every capture is 8:5
+   (2400×1500 where the source allows), and the markup carries the intrinsic
+   width/height, so `height: auto` reserves the exact box and never crops it. */
 .shot {
   display: block;
   width: 100%;
